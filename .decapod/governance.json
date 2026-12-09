@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0.0",
+  "baseline": {
+    "accepted_commit": "1696cf9bcc13ec152d92bdea329e6dd257df85c9",
+    "policy": {
+      "change_control": {
+        "requires_human_review": true,
+        "requires_issue": true,
+        "requires_validation": true
+      },
+      "new_capability_rule": "A new capability claim requires a named artifact, bounded command, and falsifier before promotion.",
+      "review_policy": "Review changes to claims, evidence status, or proof gates in a pull request."
+    },
+    "unresolved": {
+      "claim:environment-refresh-enables-validation:question:remote-ci-parity": {
+        "decision_impact": "A mismatch would require CI image or bootstrap changes in the upstream Decapod issue.",
+        "id": "remote-ci-parity",
+        "owner": "alexhraber",
+        "question": "Does the GitHub Actions runner reproduce the local containerized validation result?",
+        "status": "open"
+      }
+    }
+  },
+  "change": {
+    "id": "change_01M9C501XDVGF496T926ENF44S",
+    "base_commit": "1696cf9bcc13ec152d92bdea329e6dd257df85c9",
+    "target_base": "origin/master"
+  },
+  "claims": {
+    "claim-profile-contract": {
+      "statement": "README.md contains aligned ASCII banner, all required profile:* markers, flagship Decapod/Darkmatter and Bible Within Reach entries, career history grounded in the résumé PDF, and zero private repo links",
+      "falsifier": "python3 scripts/check_profile.py exits non-zero or any external destination returns non-200",
+      "status": "supported",
+      "proof_refs": [
+        "scripts/check_profile.py"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "ckpt-profile-revamp",
+      "summary": "Revamp GitHub profile README and living specs with Darkmatter/Decapod, Bible Within Reach, open-source ecosystem, and career history",
+      "input_digest": "sha256:76530bcca1d4a8efef57f94abb739c48406c00de56be20f3b93d532d927960fe"
+    },
+    {
+      "id": "ckpt-profile-validated",
+      "summary": "Refresh v0.182.1 entrypoints, .gitignore whitelist, approved plan, and complete living specs",
+      "input_digest": "sha256:af41b3d82a178b87caadb7f3bb643cbd7d64e8f57aabd338a81efbf9ee01870d"
+    },
+    {
+      "id": "ckpt-profile-final",
+      "summary": "Complete ARCHITECTURE.md section groups and remove init .bak files",
+      "input_digest": "sha256:0b8ddb80ec95f79ead4a6febcc6c7b19220b72627a078a88e816db565386218f"
+    },
+    {
+      "id": "ckpt-profile-green",
+      "summary": "Complete ARCHITECTURE.md scaffold section groups",
+      "input_digest": "sha256:733001eb8185221bfeb464bd521a84fe45cc3969e5799adbe5e4152c1a0b225b"
+    },
+    {
+      "id": "ckpt-profile-proof",
+      "summary": "Add static profile verification script, proof profile contract, and falsifiable claim",
+      "input_digest": "sha256:cd4f6de329a77df701d69d4a8969f61b9fd7a0d57c2f04f3a988ce7aa122a56c"
+    },
+    {
+      "id": "ckpt-profile-reviews",
+      "summary": "Bind checkpoint to reviewed living specs and static profile proof contract",
+      "input_digest": "sha256:0526649db2d39a125e9d15d3f6c41fa4c43f3bd9c65708ee9557de97bd0f4ed7"
+    },
+    {
+      "id": "ckpt-profile-complete",
+      "summary": "Revamp GitHub profile README, living specs, v0.182.1 entrypoints, and static proof contract",
+      "input_digest": "sha256:0526649db2d39a125e9d15d3f6c41fa4c43f3bd9c65708ee9557de97bd0f4ed7"
+    },
+    {
+      "id": "ckpt-profile-ready",
+      "summary": "Revamp GitHub profile README, living specs, v0.182.1 entrypoints, and verified static proof contract",
+      "input_digest": "sha256:9a0ceaa53c76c496154410da6a7efd96fece60819195a26c4394100e88cc643d"
+    }
+  ],
+  "intents": {
+    "intent:change_01M9C501XDVGF496T926ENF44S": {
+      "acceptance_criteria": [],
+      "assumptions": [],
+      "boundaries": [
+        "Current claimed task and isolated work branch"
+      ],
+      "constraints": [
+        "root"
+      ],
+      "created_sequence": 1,
+      "id": "intent:change_01M9C501XDVGF496T926ENF44S",
+      "instruction_origin": {
+        "source_ref": "caller:unverified"
+      },
+      "out_of_scope": [],
+      "proof_requirements": [],
+      "raw_intent": "Revamp personal GitHub profile README and Pages data with Darkmatter/Decapod, Bible Within Reach, and career history",
+      "refined_intent": "Revamp personal GitHub profile README and Pages data with Darkmatter/Decapod, Bible Within Reach, and career history",
+      "status": "refined",
+      "updated_sequence": 3
+    }
+  },
+  "sections": {
+    "plan": {
+      "constraints": {
+        "file_touch_budget": null,
+        "forbidden_paths": []
+      },
+      "deferred_questions": [],
+      "human_questions": [],
+      "intent": "Revamp personal GitHub profile README and Pages data with Darkmatter/Decapod, Bible Within Reach, and career history",
+      "phases": [],
+      "proof_hooks": [
+        "decapod validate"
+      ],
+      "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "Updated repository architecture map, data flows, execution path, and ADRs for single-source README to Pages publication",
+          "reviewed_code_fingerprint": "f3748c3885d3ce75c4707721f3d8b34306c4d3b288a145f35cf3c458ebffafb0",
+          "reviewed_diff_fingerprint": "1c2535fe5ff6fbf7800479266ebf725e75789840a1d30cbb78c04068049d0591",
+          "spec_material_hash": "c518351f8f44684c0319e77e29fe61bf1cb6c2992749c57d6539eaafbc5ec0ed"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "Updated marker contract table, inbound/outbound dependencies, data ownership, and failure semantics to match revamped README.md and scripts/check_profile.py",
+          "reviewed_code_fingerprint": "f3748c3885d3ce75c4707721f3d8b34306c4d3b288a145f35cf3c458ebffafb0",
+          "reviewed_diff_fingerprint": "1c2535fe5ff6fbf7800479266ebf725e75789840a1d30cbb78c04068049d0591",
+          "spec_material_hash": "9886bed243621611a0bcf877eff8846e16b3b658796cfd16c339ccbf76e1dece"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/OPERATIONS.md",
+          "reason": "GitHub Actions sync workflow unchanged; rollback remains standard git revert on master",
+          "reviewed_code_fingerprint": "f3748c3885d3ce75c4707721f3d8b34306c4d3b288a145f35cf3c458ebffafb0",
+          "reviewed_diff_fingerprint": "1c2535fe5ff6fbf7800479266ebf725e75789840a1d30cbb78c04068049d0591",
+          "spec_material_hash": "1c6e2a2585e800487d904f8b18bbed1fd606fd050981cd703e847431f49bdab7"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "Static public Markdown profile with zero runtime auth/secrets; scripts/check_profile.py asserts no private repository URLs are leaked",
+          "reviewed_code_fingerprint": "f3748c3885d3ce75c4707721f3d8b34306c4d3b288a145f35cf3c458ebffafb0",
+          "reviewed_diff_fingerprint": "1c2535fe5ff6fbf7800479266ebf725e75789840a1d30cbb78c04068049d0591",
+          "spec_material_hash": "b9d04e9e901988450f24fd9cc14f3ecc866e08f6d47bad1c980d50e1a4377a90"
+        }
+      ],
+      "state": "APPROVED",
+      "stop_conditions": [],
+      "title": "Revamp personal GitHub profile README and Pages data with Darkmatter/Decapod, Bible Within Reach, and career history",
+      "todo_ids": [
+        "docs_01m9c4yr52bpc3vf"
+      ],
+      "unknowns": [],
+      "unresolved_contradictions": [],
+      "updated_at": "1796778946Z"
+    },
+    "trajectory": {
+      "active_boundaries": [
+        "Current claimed task and isolated work branch"
+      ],
+      "artifact_hash": "sha256:8ebb3c0b84d95ff8977547c507aaa363540884e6e9565df138d222823221027b",
+      "checks": [
+        {
+          "name": "ascii-banner-alignment",
+          "status": "passed"
+        },
+        {
+          "name": "pages-marker-parse",
+          "status": "passed"
+        },
+        {
+          "name": "public-urls-http-200",
+          "status": "passed"
+        }
+      ],
+      "current_phase": "intent",
+      "custody": {
+        "events": [
+          {
+            "event_id": "event:2",
+            "intent_id": "intent:change_01M9C501XDVGF496T926ENF44S",
+            "kind": "created",
+            "sequence": 2
+          },
+          {
+            "event_id": "event:3",
+            "intent_id": "intent:change_01M9C501XDVGF496T926ENF44S",
+            "kind": "refined",
+            "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M9C5022T3DNTRCS1TYV365KJ",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M9C501XDVGF496T926ENF44S",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
+          }
+        ],
+        "knowledge_candidates": [],
+        "next_sequence": 4,
+        "schema_version": "1.1.0",
+        "trajectories": {
+          "branch_01M9C5022T3DNTRCS1TYV365KJ": {
+            "evidence_only": true,
+            "id": "branch_01M9C5022T3DNTRCS1TYV365KJ",
+            "intent_id": "intent:change_01M9C501XDVGF496T926ENF44S",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "README.md",
+                  "assets/alex-raber-resume.pdf",
+                  ".github/workflows/sync-profile-readme.yml",
+                  "README.md",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  "Verified ASCII banner uniform line width 113, HTTP 200 across all flagship/ministry/research URLs, and full marker parse in alexhraber.github.io"
+                ],
+                "proof_refs": [
+                  "ascii-banner-alignment",
+                  "public-urls-http-200",
+                  "pages-marker-parse"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
+      },
+      "declared_commands": [],
+      "destination": "pull request",
+      "evidence": [
+        "Verified ASCII banner uniform line width 113, HTTP 200 across all flagship/ministry/research URLs, and full marker parse in alexhraber.github.io"
+      ],
+      "inspected_files": [
+        ".github/workflows/sync-profile-readme.yml",
+        "README.md",
+        "assets/alex-raber-resume.pdf"
+      ],
+      "intent_id": "intent:change_01M9C501XDVGF496T926ENF44S",
+      "modified_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        "README.md"
+      ],
+      "next_transitions": [
+        "Refine plan and declare falsifiable checks"
+      ],
+      "repo_scope": [
+        "root"
+      ],
+      "run_id": "branch_01M9C5022T3DNTRCS1TYV365KJ",
+      "schema_version": "1.1.0",
+      "shortcut_risk_signals": [],
+      "task_id": "docs_01m9c4yr52bpc3vf",
+      "tool_calls": [],
+      "unresolved_assumptions": []
+    }
+  },
+  "legacy_digests": {
+    ".decapod/governance/claims.json": "sha256:509bc4eb8df3e8c0ee63ef5a771792e7e835e8d9ccb08009b32f2f904523c33f",
+    ".decapod/governance/plan.json": "sha256:11ca156d6457a66401c1d030c40e70b3a4aa9dd0c28b0a061ccf17e3d58128ba",
+    ".decapod/governance/trajectory.json": "sha256:8d63cf8dbe2e3b142298a6963ca695ae8c807ae87a0850224a22b6139eaecf9a",
+    ".decapod/governance/validation.json": "sha256:0a94f8a0fddcbdcb4ebd56bbf3d832dfb5d8a8542b1344400e12a47c9fb537eb"
+  }
+}

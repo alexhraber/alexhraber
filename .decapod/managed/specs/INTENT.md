@@ -1,115 +1,69 @@
 # Intent
 
+## Product Outcome
+`alexhraber` is Alex H. Raber's personal GitHub profile repository (`github.com/alexhraber`) and the canonical single-source-of-truth content feed for `https://alexhraber.github.io/`.
+
+Visitors—engineers, founders, recruiters, open-source collaborators, and ministry readers—immediately see:
+- **Flagship products & ministry**: the **Decapod** & **Darkmatter** stack at Decapod Labs and the **Bible Within Reach** Scripture listening and study ministry (`biblewithinreach.app`).
+- **Open-source ecosystem**: Amnion, Pincher, Dactyl, Flowhawk, Kait, Tensors to Consciousness, Builddeck, and Qwenputer for macOS.
+- **Career track record**: Buildkite (Founding FDE), EverOps (Forward Deployed Staff Engineering Manager across Cloud/Security/CI/CD) with embedded enterprise mandates at Coinbase (Corporate Cloud Security Architect), Zendesk (DevOps Architect), Metromile (DevOps/CloudOps Engineer), and AutoGrid (DevOps/CloudOps Engineer), plus Sock Finance (Backend Architect), Fonality (DevOps Engineer), and U.S. Navy (IT Communications Watch Officer, USS Curtis Wilbur).
+- **Research, toolkit, résumé PDF, and direct contact links**.
+
+## What This Project Is
+A curated Markdown/HTML profile repository (`README.md`) paired with static profile assets (`assets/alex-raber-resume.pdf`, `assets/badges/*.svg`, `assets/profile/*`) and an automated GitHub Actions sync workflow (`.github/workflows/sync-profile-readme.yml`) that opens reviewable sync pull requests against `alexhraber/alexhraber.github.io`.
+
+## Scope
+| Area | In Scope | Proof Surface |
+|---|---|---|
+| Profile content (`README.md`) | ASCII banner/portrait, summary, metrics, flagship products/ministry, open-source projects, career history, research, tools, domains, contact links | Visual review + ASCII width check + Pages parser verification |
+| Marker contract | Stable HTML comment markers (`profile:name`, `profile:roles`, `profile:portrait`, `profile:summary`, `profile:metrics`, `profile:flagship`, `profile:opensource`, `profile:career`, `profile:research`, `profile:tools`, `profile:domains`, `profile:contact`) | [INTERFACES.md](./INTERFACES.md) + `alexhraber.github.io/index.html` parse verification |
+| Automated sync | `.github/workflows/sync-profile-readme.yml` pushes `README.md` changes from `master` to `alexhraber/alexhraber.github.io` branch `sync-profile-readme` | GitHub Actions workflow |
+
+## Non-Goals (Falsifiable)
+| Non-goal | How to falsify |
+|---|---|
+| Linking or exposing private repositories | Any link in `README.md` targets a private GitHub repository or returns HTTP 404 for anonymous users |
+| Duplicating profile content manually across repos | Editing prose independently in `alexhraber.github.io` instead of syncing from `README.md` |
+| Unverified résumé claims | Any career role, date, or metric in `README.md` contradicts `assets/alex-raber-resume.pdf` or public repository facts |
+
+## Constraints
+- **GitHub Markdown compatibility**: Avoid inline `style="..."` attributes stripped by GitHub's sanitizer; rely on standard Markdown and clean semantic HTML.
+- **Public-only linking**: Never link to private repositories (`darkmatter`, `bible-within-reach`, `propodus`, `clack`); link only to verified HTTP 200 public sites or public repositories.
+- **Single-source marker integrity**: Keep all `<!-- profile:* -->` markers intact so `alexhraber/alexhraber.github.io` parses `README.md` cleanly at Jekyll build time.
+- **Résumé fidelity**: Every career role, date, and impact metric must match `assets/alex-raber-resume.pdf` or verified public GitHub repository facts.
+
+## Acceptance Criteria
+- [x] `README.md` preserves the exact aligned ASCII banner and `<!-- profile:portrait -->` markers.
+- [x] Flagship section spotlights Decapod, Darkmatter, and Bible Within Reach using verified public URLs.
+- [x] Career section accurately reflects all requested roles grounded in `assets/alex-raber-resume.pdf`.
+- [x] All HTML markers parse cleanly in `alexhraber.github.io/index.html`.
+- [ ] `decapod validate` passes on the committed candidate.
+
 <!-- decapod:declared-capabilities:start -->
 
 ## Declared Capability Surfaces
+
+These declarations select authoring and proof obligations; they do not attest implemented runtime guarantees.
 
 - `background-processing`
 - `infrastructure-management`
 - `public-api`
 
 <!-- decapod:declared-capabilities:end -->
-## Product Outcome
-- ┌───────────────────────────────────────────────────────────────────────────────────────────────┐
 
-## What This Project Is
-unknown-todo-01kydd-agent-unknown-cicd-01kyddx4j1yh1gxb is a service_or_library project built using python.
-┌───────────────────────────────────────────────────────────────────────────────────────────────┐
+<!-- decapod:codebase-contract:start -->
 
-Key operating facts:
-- **Primary languages**: python
-- **Detected surfaces**: python
+## Codebase Contract Snapshot
 
-## Product View
-```mermaid
-flowchart LR
-  U[Primary User] --> P[unknown-todo-01kydd-agent-unknown-cicd-01kyddx4j1yh1gxb]
-  P --> O[User-visible Outcome]
-  P --> G[Proof Gates]
-  G --> E[Evidence Artifacts]
-```
-
-## Inferred Baseline
-- Repository: unknown-todo-01kydd-agent-unknown-cicd-01kyddx4j1yh1gxb
-- Product type: service_or_library
-- Primary languages: python
-- Detected surfaces: python
-
-## Scope
-| Area | In Scope | Proof Surface |
-|---|---|---|
-| Core workflow | Define a concrete user-visible workflow | Acceptance criteria + tests |
-| Data contracts | Document canonical inputs/outputs | [INTERFACES.md](./INTERFACES.md) and schema checks |
-| Delivery quality | Block promotion on broken proof surfaces | [VALIDATION.md](./VALIDATION.md) blocking gates |
-
-## Non-Goals (Falsifiable)
-| Non-goal | How to falsify |
-|---|---|
-| Feature creep beyond the primary outcome | Any PR adds capability not tied to outcome criteria |
-| Shipping without evidence | Missing validation artifacts for promoted changes |
-| Ambiguous ownership boundaries | Missing owner/system-of-record in interfaces |
-
-## Constraints
-- Technical: runtime, dependency, and topology boundaries are explicit.
-- Operational: deployment, rollback, and incident ownership are defined.
-- Security/compliance: sensitive data handling and authz are mandatory.
-
-## Acceptance Criteria (must be objectively testable)
-- [ ] Decapod validate passes, required tests pass, and promotion-relevant artifacts are present.
-- [ ] Non-functional targets are met (latency, reliability, cost, etc.).
-- [ ] Validation gates pass and artifacts are attached.
-- [ ] `pytest -q` passes for unit/integration scenarios
-- [ ] `ruff check .` passes for lint quality
-- [ ] `mypy .` passes for typed modules in production paths
-
-## Epistemic Custody Fields
-
-### Active Assumptions
-- [ ] List any assumptions made to proceed.
-- [ ] Flag assumptions that require future verification.
-
-### Confidence & Risk Level
-- **Confidence**: Low/Medium/High (Rationale: )
-- **Risk**: Low/Medium/High (Impact of wrong assumptions: )
-
-### Measured vs Inferred Facts
-| Fact | Source (Provenance) | Type (Measured/Inferred) |
-|---|---|---|
-| | | |
-
-### Unresolved Contradictions
-- [ ] List any evidence that conflicts with current assumptions or intent.
-
-### Deferred Questions
-- [ ] Questions to be answered later.
-
-### Stop Conditions
-- [ ] Explicit conditions under which the agent should stop and ask for help.
-
-### Proof Required Before Completion
-- [ ] Specific evidence needed to prove the outcome is met.
-
-## Tradeoffs Register
-| Decision | Benefit | Cost | Review Trigger |
-|---|---|---|---|
-| Simplicity vs extensibility | Faster iteration | Potential rework | Feature set expands |
-| Strict gates vs dev speed | Higher confidence | More upfront discipline | Lead time regressions |
-
-## First Implementation Slice
-- [ ] Define the smallest user-visible workflow to ship first.
-- [ ] Define required data/contracts for that workflow.
-- [ ] Define what is intentionally postponed until v2.
-
-## Open Questions (with decision deadlines)
-| Question | Owner | Deadline | Decision |
-|---|---|---|---|
-| Which interfaces are versioned at launch? | TBD | YYYY-MM-DD | |
-| Which non-functional target is hardest to hit? | TBD | YYYY-MM-DD | |
+- Tracked significant codebase files: 6 across `.github/` (2), `README.md/` (1), `assets/` (2), `scripts/` (1)
+- Core modules: 0 | Workflows: 2 | Integration targets: 0
+<!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
+
 ## Codebase Attestation
 
-- Repository signal fingerprint: `162d727453cca2a95e36ecaf05911b8a2dd782c66ec4b1fa4f670d07b52128d8`
-- Significant implementation surfaces: `.github/` (1 files), `README.md/` (1 files)
-- Refreshed from the current codebase by `decapod specs.refresh`
+- Repository signal fingerprint: `f3748c3885d3ce75c4707721f3d8b34306c4d3b288a145f35cf3c458ebffafb0`
+- Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
+- Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

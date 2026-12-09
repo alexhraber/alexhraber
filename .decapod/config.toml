@@ -12,14 +12,14 @@ entrypoints = [
 ]
 
 [repo]
-product_name = "unknown-todo-01kydd-agent-unknown-cicd-01kyddx4j1yh1gxb"
-product_summary = "`background-processing`"
-architecture_direction = "Composable repository architecture with explicit boundaries and proof-backed delivery invariants."
-product_type = "service_or_library"
-done_criteria = "Decapod validate passes, required tests pass, and promotion-relevant artifacts are present."
+product_name = "alexhraber"
+product_summary = "Alex H. Raber personal GitHub profile README and canonical content source for alexhraber.github.io."
+architecture_direction = "Single-source-of-truth Markdown/HTML profile README with HTML comment section markers synced via GitHub Actions to alexhraber/alexhraber.github.io."
+product_type = "documentation_or_site"
+done_criteria = "README.md renders cleanly on GitHub and supplies valid markers for alexhraber.github.io; decapod validate passes."
 base_branch = "master"
-primary_languages = ["python"]
-detected_surfaces = ["python"]
+primary_languages = ["markdown", "html", "python"]
+detected_surfaces = ["markdown", "html", "github-actions"]
 external_tracker = false
 container_workspaces = true
 mode = "local"
@@ -34,7 +34,37 @@ protected_paths = []
 approval_categories = ["destructive_operations"]
 
 [proof]
+validation_buildkite_preflights = false
+
+[[proof.commands]]
+name = "profile-static"
+command = "python3"
+args = ["scripts/check_profile.py"]
+description = "Verify README markers, ASCII banner alignment, local assets, and public-only links"
+required = true
+
+[proof.repository_contract]
+reviewed_commands_digest = "sha256:4163ec36d2449e8404152740c1c7f4c591ea0ad13b140bd3ae7f3112102ee67b"
+
+[proof.repository_contract.executions.profile-static]
+directory = "."
+program = "/usr/bin/python3"
+timeout_seconds = 60
+
+[proof.repository_contract.executions.profile-static.environment]
+
+[proof.repository_contract.executions.profile-static.toolchain_files]
+python3 = "/usr/bin/python3"
+
+[[proof.repository_contract.source_coverage]]
+source = ".github/workflows/sync-profile-readme.yml"
+ci_only = true
 commands = []
+reason = "Master-only GitHub Actions workflow pushes README.md to alexhraber/alexhraber.github.io using PAGES_README_DEPLOY_KEY; local static proof verifies README structure without pushing cross-repo."
+
+[proof.required_profile]
+id = "repo.pr-readiness.v1"
+reviewed_sources_digest = "sha256:2f7d1fe54096a315f10baa86c8c52d395b6e706162e940843344205961d28c34"
 
 [custody]
 isolation = "container"
