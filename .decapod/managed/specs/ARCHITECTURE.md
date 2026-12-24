@@ -87,7 +87,8 @@ flowchart LR
 | ADR | Title | Status | Rationale | Date |
 |---|---|---|---|---|
 | ADR-001 | README as single source of truth for GitHub profile and GitHub Pages | Accepted | Avoids prose drift between `github.com/alexhraber` and `alexhraber.github.io` | 2026-11-20 |
-| ADR-002 | Expand marker contract for flagship products, ministry, open source, and career | Accepted | Showcases Decapod/Darkmatter, Bible Within Reach, and full résumé career on both surfaces | 2026-12-08 |
+| ADR-002 | Expand marker contract for flagship products, ministry, open source, and career | Accepted | Showcases Decapod, Memoria, Darkmatter, Bible Within Reach, and full résumé career on both surfaces | 2026-12-08 |
+| ADR-003 | Allow public open-source `DecapodLabs/darkmatter` in `scripts/check_profile.py` and bind `decapod-validate.yml` coverage | Accepted | `DecapodLabs/darkmatter` is public open source (`private=false`), so `scripts/check_profile.py` removes the obsolete Darkmatter private-slug blocklist entries while preserving private-repo guards (`bible-within-reach`, `propodus`, `clack`) ahead of `#6` | 2026-12-23 |
 
 ## Deployment Topology
 - **Primary surface**: GitHub profile README served directly from `master` on `github.com/alexhraber`.
@@ -115,7 +116,7 @@ flowchart LR
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `f3748c3885d3ce75c4707721f3d8b34306c4d3b288a145f35cf3c458ebffafb0`
+- Repository signal fingerprint: `65ea19c7c329432430ecd35c4c9bac245940171d09fe2a74d895480e85253de7`
 - Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

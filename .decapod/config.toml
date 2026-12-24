@@ -44,7 +44,7 @@ description = "Verify README markers, ASCII banner alignment, local assets, and 
 required = true
 
 [proof.repository_contract]
-reviewed_commands_digest = "sha256:4163ec36d2449e8404152740c1c7f4c591ea0ad13b140bd3ae7f3112102ee67b"
+reviewed_commands_digest = "sha256:f702c28226122848af98ccfc8ac24004f9aa010587e7e9da256c99731bea5fb7"
 
 [proof.repository_contract.executions.profile-static]
 directory = "."
@@ -57,6 +57,10 @@ timeout_seconds = 60
 python3 = "/usr/bin/python3"
 
 [[proof.repository_contract.source_coverage]]
+source = ".github/workflows/decapod-validate.yml"
+commands = ["profile-static"]
+
+[[proof.repository_contract.source_coverage]]
 source = ".github/workflows/sync-profile-readme.yml"
 ci_only = true
 commands = []
@@ -64,7 +68,7 @@ reason = "Master-only GitHub Actions workflow pushes README.md to alexhraber/ale
 
 [proof.required_profile]
 id = "repo.pr-readiness.v1"
-reviewed_sources_digest = "sha256:2f7d1fe54096a315f10baa86c8c52d395b6e706162e940843344205961d28c34"
+reviewed_sources_digest = "sha256:89278234d1f78673a559396491ded8c64bbe17c3b9b9b2c807e21935727f2fc7"
 
 [custody]
 isolation = "container"
