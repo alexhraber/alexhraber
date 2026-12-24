@@ -16,7 +16,7 @@
 | `<!-- profile:research -->...<!-- /profile:research -->` | `<li><a href="...">Title</a><br><small>Desc</small></li>` | `#research` editorial list |
 | `<!-- profile:tools -->...<!-- /profile:tools -->` | Badge `<img ... alt="Tool Name" />` tags | `#toolkit` tool chips |
 | `<!-- profile:domains -->...<!-- /profile:domains -->` | Middle-dot (`·`) separated domain names | `#toolkit` domain list |
-| `<!-- profile:contact -->...<!-- /profile:contact -->` | `<a href="...">Label</a>` links (`data-profile-resume` marks hero résumé CTA) | Hero CTAs & `#contact` footer |
+| `<!-- profile:contact -->...<!-- /profile:contact -->` | `<a href="...">Label</a>` links (`data-profile-resume` marks hero résumé CTA; includes `x.com/alexhraber`, `sponsors/alexhraber`, `sponsors/DecapodLabs`, and Ko-fi) | Hero CTAs & `#contact` footer |
 
 ## Inbound Contracts
 - **Human / agent authoring**: Edits to `README.md` and `assets/alex-raber-resume.pdf` land via governed Decapod workspaces and pull requests targeting `master`.
@@ -80,7 +80,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `65ea19c7c329432430ecd35c4c9bac245940171d09fe2a74d895480e85253de7`
+- Repository signal fingerprint: `82499eace64d34561b1975c573b02323757e8ab21cebbf12699b20af2ee6ce32`
 - Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

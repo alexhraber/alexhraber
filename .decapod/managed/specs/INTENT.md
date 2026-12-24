@@ -4,8 +4,9 @@
 `alexhraber` is Alex H. Raber's personal GitHub profile repository (`github.com/alexhraber`) and the canonical single-source-of-truth content feed for `https://alexhraber.github.io/`.
 
 Visitors—engineers, founders, recruiters, open-source collaborators, and ministry readers—immediately see:
-- **Flagship products & ministry**: the **Decapod**, **Memoria**, and **Darkmatter** stack at Decapod Labs and the **Bible Within Reach** Scripture listening and study ministry (`biblewithinreach.app`).
-- **Public-repo verifier currency**: `scripts/check_profile.py` enforces marker integrity, ASCII banner alignment, local asset presence, and private-repo exclusion (`alexhraber/bible-within-reach`, `DecapodLabs/propodus`, `DecapodLabs/clack`), permitting public open-source `DecapodLabs/darkmatter` ahead of `#6`.
+- **Flagship products & ministry (#6)**: **Decapod** (`github.com/DecapodLabs/decapod`), **Memoria** (`github.com/DecapodLabs/memoria`), **Darkmatter** (`github.com/DecapodLabs/darkmatter`), and **Bible Within Reach** (`biblewithinreach.app`).
+- **Verified metrics & links (#6)**: Reconciled `15+ yrs` professional software engineering timeline, verified `300+ ★` combined GitHub traction (Decapod 249 + Memoria 72 = 321 as checked Dec 23, 2026), removed unverified blanket download counts and unverified Flowhawk throughput claims, corrected both X links to `https://x.com/alexhraber`, and published personal sponsorship (`github.com/sponsors/alexhraber`), organization sponsorship (`github.com/sponsors/DecapodLabs`), and Ko-fi (`ko-fi.com/decapodlabs`) cleanly after the work.
+- **Public-repo verifier currency**: `scripts/check_profile.py` enforces marker integrity, ASCII banner alignment, local asset presence, and private-repo exclusion (`alexhraber/bible-within-reach`, `DecapodLabs/propodus`, `DecapodLabs/clack`), permitting public open-source `DecapodLabs/darkmatter`.
 - **Open-source ecosystem**: Amnion, Pincher, Dactyl, Flowhawk, Kait, Tensors to Consciousness, Builddeck, and Qwenputer for macOS.
 - **Career track record**: Buildkite (Founding FDE), EverOps (Forward Deployed Staff Engineering Manager across Cloud/Security/CI/CD) with embedded enterprise mandates at Coinbase (Corporate Cloud Security Architect), Zendesk (DevOps Architect), Metromile (DevOps/CloudOps Engineer), and AutoGrid (DevOps/CloudOps Engineer), plus Sock Finance (Backend Architect), Fonality (DevOps Engineer), and U.S. Navy (IT Communications Watch Officer, USS Curtis Wilbur).
 - **Research, toolkit, résumé PDF, and direct contact links**.
@@ -64,7 +65,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `65ea19c7c329432430ecd35c4c9bac245940171d09fe2a74d895480e85253de7`
+- Repository signal fingerprint: `82499eace64d34561b1975c573b02323757e8ab21cebbf12699b20af2ee6ce32`
 - Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
