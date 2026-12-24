@@ -4,7 +4,7 @@
 Single-source-of-truth Markdown/HTML profile repository (`README.md`) feeding both the GitHub profile overview (`github.com/alexhraber`) and the static GitHub Pages site (`https://alexhraber.github.io/`).
 
 ## What This Project Is
-`alexhraber` is Alex H. Raber's personal GitHub profile repository and canonical content source. It publishes his ASCII banner/portrait, positioning summary, impact metrics, flagship work (Decapod, Darkmatter, Bible Within Reach), open-source ecosystem, career history, selected research, toolkit, and contact links.
+`alexhraber` is Alex H. Raber's personal GitHub profile repository and canonical content source. It publishes his byte-preserved ASCII banner/portrait and faith references, reconciled positioning summary (`15+ yrs` professional software engineering), verified impact metrics (`300+ ★` combined across Decapod and Memoria plus substantiated career impact), flagship work (Decapod, Memoria, Darkmatter, Bible Within Reach), tightened open-source ecosystem, career history, selected research, toolkit, and accessible contact & sponsorship links (`alexhraber`, `DecapodLabs`, and Ko-fi).
 
 Architectural principles:
 - **Single source of truth**: Author profile content once in `README.md`; propagate downstream to GitHub Pages via automated PRs rather than manual duplication.
@@ -116,7 +116,7 @@ flowchart LR
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `65ea19c7c329432430ecd35c4c9bac245940171d09fe2a74d895480e85253de7`
+- Repository signal fingerprint: `82499eace64d34561b1975c573b02323757e8ab21cebbf12699b20af2ee6ce32`
 - Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
