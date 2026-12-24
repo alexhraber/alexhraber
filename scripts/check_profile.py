@@ -49,10 +49,9 @@ for rel in ("assets/alex-raber-resume.pdf", "assets/badges/aws.svg", "assets/bad
     assert os.path.isfile(full) and os.path.getsize(full) > 0, f"Missing or empty asset: {rel}"
 
 # Ensure no links to known private source repositories
+# (DecapodLabs/darkmatter is open-source MIT public; bible-within-reach, propodus, and clack remain private.)
 for private_slug in (
     "github.com/alexhraber/bible-within-reach",
-    "github.com/DecapodLabs/darkmatter\"",
-    "github.com/DecapodLabs/darkmatter/",
     "github.com/DecapodLabs/propodus",
     "github.com/DecapodLabs/clack",
 ):

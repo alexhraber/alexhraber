@@ -4,7 +4,8 @@
 `alexhraber` is Alex H. Raber's personal GitHub profile repository (`github.com/alexhraber`) and the canonical single-source-of-truth content feed for `https://alexhraber.github.io/`.
 
 Visitors—engineers, founders, recruiters, open-source collaborators, and ministry readers—immediately see:
-- **Flagship products & ministry**: the **Decapod** & **Darkmatter** stack at Decapod Labs and the **Bible Within Reach** Scripture listening and study ministry (`biblewithinreach.app`).
+- **Flagship products & ministry**: the **Decapod**, **Memoria**, and **Darkmatter** stack at Decapod Labs and the **Bible Within Reach** Scripture listening and study ministry (`biblewithinreach.app`).
+- **Public-repo verifier currency**: `scripts/check_profile.py` enforces marker integrity, ASCII banner alignment, local asset presence, and private-repo exclusion (`alexhraber/bible-within-reach`, `DecapodLabs/propodus`, `DecapodLabs/clack`), permitting public open-source `DecapodLabs/darkmatter` ahead of `#6`.
 - **Open-source ecosystem**: Amnion, Pincher, Dactyl, Flowhawk, Kait, Tensors to Consciousness, Builddeck, and Qwenputer for macOS.
 - **Career track record**: Buildkite (Founding FDE), EverOps (Forward Deployed Staff Engineering Manager across Cloud/Security/CI/CD) with embedded enterprise mandates at Coinbase (Corporate Cloud Security Architect), Zendesk (DevOps Architect), Metromile (DevOps/CloudOps Engineer), and AutoGrid (DevOps/CloudOps Engineer), plus Sock Finance (Backend Architect), Fonality (DevOps Engineer), and U.S. Navy (IT Communications Watch Officer, USS Curtis Wilbur).
 - **Research, toolkit, résumé PDF, and direct contact links**.
@@ -63,7 +64,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `f3748c3885d3ce75c4707721f3d8b34306c4d3b288a145f35cf3c458ebffafb0`
+- Repository signal fingerprint: `65ea19c7c329432430ecd35c4c9bac245940171d09fe2a74d895480e85253de7`
 - Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
