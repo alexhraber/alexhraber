@@ -56,7 +56,7 @@ These files are the project-local contract for humans and agents.
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `82499eace64d34561b1975c573b02323757e8ab21cebbf12699b20af2ee6ce32`
+- Repository signal fingerprint: `e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce`
 - Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

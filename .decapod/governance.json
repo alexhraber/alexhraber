@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "d6040549fc086728e8c608715ad59223345b97c9",
+    "accepted_commit": "bead200de4c4ad602371d18f8d656f0d331562b3",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -22,31 +22,30 @@
     }
   },
   "change": {
-    "id": "change_01MAJRN6RND5XF21DQCF511B0Y",
-    "base_commit": "d6040549fc086728e8c608715ad59223345b97c9",
+    "id": "change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
+    "base_commit": "bead200de4c4ad602371d18f8d656f0d331562b3",
     "target_base": "origin/master"
   },
   "claims": {
-    "claim-profile-6-editorial-refresh": {
-      "statement": "README.md delivers the complete alexhraber/alexhraber#6 refresh with byte-identical ASCII portrait/faith/badge, verified metrics (Decapod 249 + Memoria 72 = 321 stars; 15+ yrs), 4 canonical flagship entries, tightened open-source descriptions, corrected x.com/alexhraber links, and personal/org GitHub Sponsors + Ko-fi",
-      "falsifier": "scripts/check_profile.py, ASCII byte-identity check, downstream Jekyll parser check, or decapod validate fails",
+    "claim-profile-400-stars": {
+      "statement": "README.md profile:metrics accurately reports 400+ ★ backed by live GitHub API sum of 448 public non-fork stars across DecapodLabs and alexhraber",
+      "falsifier": "scripts/check_profile.py, live GitHub star sum < 400, or decapod validate fails",
       "status": "supported",
       "proof_refs": [
-        "ascii-byte-identity",
-        "profile-static",
-        "x-handle-and-sponsors"
+        "github-api-star-audit",
+        "profile-static"
       ]
     }
   },
   "checkpoints": [
     {
-      "id": "chk-profile-6-readme-refresh",
-      "summary": "Complete alexhraber/alexhraber#6 publication-grade Decapod Labs founder profile README refresh",
-      "input_digest": "sha256:cfe4ba682363952017fdddf8a1fcd60abb6991b478e39391bedd5c5538f62aa9"
+      "id": "chk-profile-400-stars",
+      "summary": "Update verified GitHub star metric to 400+ ★ (448 live public non-fork stars)",
+      "input_digest": "sha256:9cc04f0d655cfd44060742f2e0c85a55c5655bba952046b1accaa0510965ffbb"
     }
   ],
   "intents": {
-    "intent:change_01MAJRN6RND5XF21DQCF511B0Y": {
+    "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -56,14 +55,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAJRN6RND5XF21DQCF511B0Y",
+      "id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Publish alexhraber/alexhraber#6 publication-grade Decapod Labs founder profile README refresh",
-      "refined_intent": "Publish alexhraber/alexhraber#6 publication-grade Decapod Labs founder profile README refresh",
+      "raw_intent": "Update verified GitHub star metric to 400+ across Decapod, Flowhawk, Memoria and open-source repos",
+      "refined_intent": "Update verified GitHub star metric to 400+ across Decapod, Flowhawk, Memoria and open-source repos",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -76,7 +75,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Publish alexhraber/alexhraber#6 publication-grade Decapod Labs founder profile README refresh",
+      "intent": "Update verified GitHub star metric to 400+ across Decapod, Flowhawk, Memoria and open-source repos",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -86,62 +85,58 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Updated What This Project Is for #6 canonical flagship set (Decapod, Memoria, Darkmatter, Bible Within Reach), reconciled 15+ yrs and 300+ star metrics, and sponsorship links",
-          "reviewed_code_fingerprint": "82499eace64d34561b1975c573b02323757e8ab21cebbf12699b20af2ee6ce32",
-          "reviewed_diff_fingerprint": "5e20c59e3c20fd2506cab00b8aa901d7d11a1a84afa0e7d4e1ebc334e815c712",
-          "spec_material_hash": "86999c3735d48330f09cc31b47a5b4b8edb6a3d2fabec9d235139a21ff8579d3"
+          "reason": "Updated verified combined star count description to 400+ ★ (448 live public non-fork stars)",
+          "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
+          "reviewed_diff_fingerprint": "6ca03620308ec4aa5d228482b1ff8bd7812506fc2c0576c1a63b9234046b647b",
+          "spec_material_hash": "7a36931d86c6c885ee83969e0e32c4055ad69c0ff773954d634408994d61db8a"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Verified all 12 profile:* markers remain compatible with alexhraber.github.io Liquid parser and updated profile:contact documentation for x.com/alexhraber and dual sponsorship",
-          "reviewed_code_fingerprint": "82499eace64d34561b1975c573b02323757e8ab21cebbf12699b20af2ee6ce32",
-          "reviewed_diff_fingerprint": "5e20c59e3c20fd2506cab00b8aa901d7d11a1a84afa0e7d4e1ebc334e815c712",
+          "reason": "All 12 profile:* HTML markers preserved identically",
+          "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
+          "reviewed_diff_fingerprint": "6ca03620308ec4aa5d228482b1ff8bd7812506fc2c0576c1a63b9234046b647b",
           "spec_material_hash": "c588ca4feeed29567f126d52e64afa88e1b794324083a3b566ab15beb83eceb7"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Automated sync-profile-readme.yml push-to-master PR sync flow preserved untouched",
-          "reviewed_code_fingerprint": "82499eace64d34561b1975c573b02323757e8ab21cebbf12699b20af2ee6ce32",
-          "reviewed_diff_fingerprint": "5e20c59e3c20fd2506cab00b8aa901d7d11a1a84afa0e7d4e1ebc334e815c712",
+          "reason": "Automated sync-profile-readme.yml workflow preserved untouched",
+          "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
+          "reviewed_diff_fingerprint": "6ca03620308ec4aa5d228482b1ff8bd7812506fc2c0576c1a63b9234046b647b",
           "spec_material_hash": "1c6e2a2585e800487d904f8b18bbed1fd606fd050981cd703e847431f49bdab7"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "All linked repositories verified public (private=false) via GitHub API; no private slugs or credentials introduced",
-          "reviewed_code_fingerprint": "82499eace64d34561b1975c573b02323757e8ab21cebbf12699b20af2ee6ce32",
-          "reviewed_diff_fingerprint": "5e20c59e3c20fd2506cab00b8aa901d7d11a1a84afa0e7d4e1ebc334e815c712",
+          "reason": "No new URLs or private slugs introduced",
+          "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
+          "reviewed_diff_fingerprint": "6ca03620308ec4aa5d228482b1ff8bd7812506fc2c0576c1a63b9234046b647b",
           "spec_material_hash": "b9d04e9e901988450f24fd9cc14f3ecc866e08f6d47bad1c980d50e1a4377a90"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Publish alexhraber/alexhraber#6 publication-grade Decapod Labs founder profile README refresh",
+      "title": "Update verified GitHub star metric to 400+ across Decapod, Flowhawk, Memoria and open-source repos",
       "todo_ids": [
-        "docs_01majrfdaz7fq9qb"
+        "code_01majs3s0wfwbnh8"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798073765Z"
+      "updated_at": "1798074271Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:4b31419de382c0af397bfa939d15f25a8818e644aec225772beff6c0e4103669",
+      "artifact_hash": "sha256:59b22cef91ece7642c1fb0a6c5fa8298e8590eb70c46bf2924386ec2cd5f1cd8",
       "checks": [
         {
-          "name": "ascii-byte-identity",
+          "name": "github-api-star-audit",
           "status": "passed"
         },
         {
           "name": "profile-static",
-          "status": "passed"
-        },
-        {
-          "name": "x-handle-and-sponsors",
           "status": "passed"
         }
       ],
@@ -150,20 +145,20 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAJRN6RND5XF21DQCF511B0Y",
+            "intent_id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAJRN6RND5XF21DQCF511B0Y",
+            "intent_id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAJRN6Y68D4E44RFPPKKRFTX",
+            "detail": "trajectory:branch_01MAJS5Z6TVC4V4EYTDQBVDHKY",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAJRN6RND5XF21DQCF511B0Y",
+            "intent_id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -172,23 +167,21 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAJRN6Y68D4E44RFPPKKRFTX": {
+          "branch_01MAJS5Z6TVC4V4EYTDQBVDHKY": {
             "evidence_only": true,
-            "id": "branch_01MAJRN6Y68D4E44RFPPKKRFTX",
-            "intent_id": "intent:change_01MAJRN6RND5XF21DQCF511B0Y",
+            "id": "branch_01MAJS5Z6TVC4V4EYTDQBVDHKY",
+            "intent_id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
                   "README.md",
-                  "scripts/check_profile.py",
-                  "Applied alexhraber/alexhraber#6 editorial refresh verbatim with byte-identical <pre> ASCII portrait and badge, verified live GitHub stars (Decapod 249 + Memoria 72 = 321), reconciled 15+ yrs timeline, 4 flagship entries, tightened open-source descriptions without unverified benchmarks, fixed both x.com/alexhraber links, and added personal + DecapodLabs sponsors + Ko-fi"
+                  "Live GitHub API audit on Dec 23, 2026 confirmed 448 total public non-fork stars (Decapod 249, Flowhawk 84, Memoria 72, Tensors to Consciousness 16, plus 27 across remaining public repos); updated profile:metrics to 400+ ★"
                 ],
                 "proof_refs": [
                   "profile-static",
-                  "ascii-byte-identity",
-                  "x-handle-and-sponsors"
+                  "github-api-star-audit"
                 ],
                 "scope": [
                   "root"
@@ -203,13 +196,12 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "Applied alexhraber/alexhraber#6 editorial refresh verbatim with byte-identical <pre> ASCII portrait and badge, verified live GitHub stars (Decapod 249 + Memoria 72 = 321), reconciled 15+ yrs timeline, 4 flagship entries, tightened open-source descriptions without unverified benchmarks, fixed both x.com/alexhraber links, and added personal + DecapodLabs sponsors + Ko-fi"
+        "Live GitHub API audit on Dec 23, 2026 confirmed 448 total public non-fork stars (Decapod 249, Flowhawk 84, Memoria 72, Tensors to Consciousness 16, plus 27 across remaining public repos); updated profile:metrics to 400+ ★"
       ],
       "inspected_files": [
-        "README.md",
-        "scripts/check_profile.py"
+        "README.md"
       ],
-      "intent_id": "intent:change_01MAJRN6RND5XF21DQCF511B0Y",
+      "intent_id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
       "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -217,10 +209,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAJRN6Y68D4E44RFPPKKRFTX",
+      "run_id": "branch_01MAJS5Z6TVC4V4EYTDQBVDHKY",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "docs_01majrfdaz7fq9qb",
+      "task_id": "code_01majs3s0wfwbnh8",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

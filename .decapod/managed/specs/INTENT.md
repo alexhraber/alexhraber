@@ -5,7 +5,7 @@
 
 Visitors—engineers, founders, recruiters, open-source collaborators, and ministry readers—immediately see:
 - **Flagship products & ministry (#6)**: **Decapod** (`github.com/DecapodLabs/decapod`), **Memoria** (`github.com/DecapodLabs/memoria`), **Darkmatter** (`github.com/DecapodLabs/darkmatter`), and **Bible Within Reach** (`biblewithinreach.app`).
-- **Verified metrics & links (#6)**: Reconciled `15+ yrs` professional software engineering timeline, verified `300+ ★` combined GitHub traction (Decapod 249 + Memoria 72 = 321 as checked Dec 23, 2026), removed unverified blanket download counts and unverified Flowhawk throughput claims, corrected both X links to `https://x.com/alexhraber`, and published personal sponsorship (`github.com/sponsors/alexhraber`), organization sponsorship (`github.com/sponsors/DecapodLabs`), and Ko-fi (`ko-fi.com/decapodlabs`) cleanly after the work.
+- **Verified metrics & links (#6)**: Reconciled `15+ yrs` professional software engineering timeline, verified `400+ ★` combined GitHub traction (448 public non-fork stars as checked Dec 23, 2026: Decapod 249, Flowhawk 84, Memoria 72, Tensors to Consciousness 16, plus 27 across remaining public repos), removed unverified blanket download counts and unverified Flowhawk throughput claims, corrected both X links to `https://x.com/alexhraber`, and published personal sponsorship (`github.com/sponsors/alexhraber`), organization sponsorship (`github.com/sponsors/DecapodLabs`), and Ko-fi (`ko-fi.com/decapodlabs`) cleanly after the work.
 - **Public-repo verifier currency**: `scripts/check_profile.py` enforces marker integrity, ASCII banner alignment, local asset presence, and private-repo exclusion (`alexhraber/bible-within-reach`, `DecapodLabs/propodus`, `DecapodLabs/clack`), permitting public open-source `DecapodLabs/darkmatter`.
 - **Open-source ecosystem**: Amnion, Pincher, Dactyl, Flowhawk, Kait, Tensors to Consciousness, Builddeck, and Qwenputer for macOS.
 - **Career track record**: Buildkite (Founding FDE), EverOps (Forward Deployed Staff Engineering Manager across Cloud/Security/CI/CD) with embedded enterprise mandates at Coinbase (Corporate Cloud Security Architect), Zendesk (DevOps Architect), Metromile (DevOps/CloudOps Engineer), and AutoGrid (DevOps/CloudOps Engineer), plus Sock Finance (Backend Architect), Fonality (DevOps Engineer), and U.S. Navy (IT Communications Watch Officer, USS Curtis Wilbur).
@@ -65,7 +65,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `82499eace64d34561b1975c573b02323757e8ab21cebbf12699b20af2ee6ce32`
+- Repository signal fingerprint: `e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce`
 - Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
