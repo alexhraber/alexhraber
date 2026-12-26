@@ -45,6 +45,14 @@
       "proof_refs": [
         "decapod state verify: verified_ok=true (36 tables, 0 mismatches)"
       ]
+    },
+    {
+      "id": "cp-ci-workflow-0204",
+      "summary": "Upgrade decapod-validate.yml to canonical v0.204.0 release-pinned workflow with immutable CI change context and reconcile reviewed_sources_digest",
+      "input_digest": "sha256:f1b985bd6c8c41227d6dd756734a3c0d7371e909901ae801025441b06ef999b7",
+      "proof_refs": [
+        "decapod init --proof --dry-run: sha256:7f2aa32f9b1f1ab22705943b0faedd38aba0ba8a834229c48158f424a0b6db74"
+      ]
     }
   ],
   "intents": {
@@ -88,33 +96,33 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Documented 4-plane Memoria Git sidecar store boundaries and ADR-004 v0.204.0 lift-and-shift ETL receipt",
-          "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
-          "reviewed_diff_fingerprint": "b24d32f3ff191f76cd842ae0a53dc173dc76b43d5a65e781b206592bdb6405ec",
+          "reason": "Documented 4-plane Memoria Git sidecar store boundaries, ADR-004 v0.204.0 lift-and-shift ETL receipt, and aligned CI validation workflow",
+          "reviewed_code_fingerprint": "6e7e51201603eedb2107616fd2c3c3f0cdd6db1b3f28d39b32e685867de3372e",
+          "reviewed_diff_fingerprint": "e17e0a5d09257a0f321e7ed5ea6d19ec707b6a3bcd57815a21bf1eb914834913",
           "spec_material_hash": "d6ea128d6434be32cf2f434670b28e252ec7e3e1c58ea9be9d8a58b3f3de48be"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "README-to-GitHub-Pages HTML comment marker contract and sync workflow interfaces are unchanged by internal Decapod state backend migration",
-          "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
-          "reviewed_diff_fingerprint": "b24d32f3ff191f76cd842ae0a53dc173dc76b43d5a65e781b206592bdb6405ec",
+          "reason": "README-to-GitHub-Pages HTML comment marker contract and sync workflow interfaces remain unchanged",
+          "reviewed_code_fingerprint": "6e7e51201603eedb2107616fd2c3c3f0cdd6db1b3f28d39b32e685867de3372e",
+          "reviewed_diff_fingerprint": "e17e0a5d09257a0f321e7ed5ea6d19ec707b6a3bcd57815a21bf1eb914834913",
           "spec_material_hash": "c588ca4feeed29567f126d52e64afa88e1b794324083a3b566ab15beb83eceb7"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Replaced template placeholders with grounded alexhraber operational posture and v0.204.0 sidecar ETL cutover receipt, rollback backup, and privacy guarantees",
-          "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
-          "reviewed_diff_fingerprint": "b24d32f3ff191f76cd842ae0a53dc173dc76b43d5a65e781b206592bdb6405ec",
+          "reason": "Grounded alexhraber operational posture, v0.204.0 sidecar ETL cutover receipt, and canonical release-pinned decapod-validate.yml workflow",
+          "reviewed_code_fingerprint": "6e7e51201603eedb2107616fd2c3c3f0cdd6db1b3f28d39b32e685867de3372e",
+          "reviewed_diff_fingerprint": "e17e0a5d09257a0f321e7ed5ea6d19ec707b6a3bcd57815a21bf1eb914834913",
           "spec_material_hash": "d9f7161ff81379dea821566055e41e35758fa1b00fd2c876ec4c849a917e3f43"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Public profile security boundaries unchanged; sidecar private_only=true policy and isPrivate=true remote verification documented in OPERATIONS.md and config.toml",
-          "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
-          "reviewed_diff_fingerprint": "b24d32f3ff191f76cd842ae0a53dc173dc76b43d5a65e781b206592bdb6405ec",
+          "reason": "Public profile security boundaries unchanged; CI workflow now verifies SHA-256 of pinned Decapod release and enforces persist-credentials=false",
+          "reviewed_code_fingerprint": "6e7e51201603eedb2107616fd2c3c3f0cdd6db1b3f28d39b32e685867de3372e",
+          "reviewed_diff_fingerprint": "e17e0a5d09257a0f321e7ed5ea6d19ec707b6a3bcd57815a21bf1eb914834913",
           "spec_material_hash": "b9d04e9e901988450f24fd9cc14f3ecc866e08f6d47bad1c980d50e1a4377a90"
         }
       ],
@@ -126,13 +134,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798322863Z"
+      "updated_at": "1798323830Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:1ead9b345f13695bcf4039f249fbbfd6cbd8fcd34afcc4b64ab5a6723ed93c1c",
+      "artifact_hash": "sha256:fe5bec7b152b3c1bfe23c96084be056224b66faad866e08cce90312b53e0afc2",
       "checks": [
         {
           "name": "private-sidecar-remote",
@@ -164,10 +172,17 @@
             "intent_id": "intent:change_01MAT61JTK7W1XNEC8W79CKHEK",
             "kind": "trajectory_step_recorded",
             "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01MAT61K1QFC0Z44NBS4PGJ0XP",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01MAT61JTK7W1XNEC8W79CKHEK",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 5,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MAT61K1QFC0Z44NBS4PGJ0XP": {
@@ -208,12 +223,29 @@
                 ],
                 "sequence": 4,
                 "validation_findings": []
+              },
+              {
+                "action": "verify",
+                "command": "decapod init --proof --dry-run",
+                "custody_event_id": "event:5",
+                "observations": [
+                  ".github/workflows/decapod-validate.yml",
+                  ".decapod/config.toml",
+                  "Upgraded .github/workflows/decapod-validate.yml to canonical v0.204.0 template (fetch-depth=0, CHANGE_EVENT/BASE/HEAD, SHA-256 verified prebuilt binary) to fix CI_CHANGE_CONTEXT_INVALID and reconciled reviewed_sources_digest"
+                ],
+                "proof_refs": [],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "validation_findings": []
               }
             ]
           }
         }
       },
       "declared_commands": [
+        "decapod init --proof --dry-run",
         "decapod rpc --op specs.refresh",
         "decapod state migrate --dir /Users/arx/src/alexhraber --format json",
         "decapod state verify --dir /Users/arx/src/alexhraber --format json",
@@ -221,6 +253,7 @@
       ],
       "destination": "pull request",
       "evidence": [
+        "Upgraded .github/workflows/decapod-validate.yml to canonical v0.204.0 template (fetch-depth=0, CHANGE_EVENT/BASE/HEAD, SHA-256 verified prebuilt binary) to fix CI_CHANGE_CONTEXT_INVALID and reconciled reviewed_sources_digest",
         "decapod state verify: verified_ok=true, tables_checked=36, row_count_mismatches=[], sha256_mismatches=[], backup_sha256_intact=true",
         "gh repo view alexhraber/alexhraber.decapod: isPrivate=true, 38 refs/decapod/* pushed"
       ],
@@ -240,6 +273,7 @@
         ".decapod/managed/specs/ARCHITECTURE.md",
         ".decapod/managed/specs/OPERATIONS.md",
         ".decapod/managed/specs/README.md",
+        ".github/workflows/decapod-validate.yml",
         "AGENTS.md",
         "CLAUDE.md",
         "CODEX.md",
