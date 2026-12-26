@@ -22,7 +22,7 @@ primary_languages = ["markdown", "html", "python"]
 detected_surfaces = ["markdown", "html", "github-actions"]
 external_tracker = false
 container_workspaces = true
-mode = "local"
+backend = "local"
 declared_capabilities = [
     "background-processing",
     "infrastructure-management",
@@ -68,7 +68,7 @@ reason = "Master-only GitHub Actions workflow pushes README.md to alexhraber/ale
 
 [proof.required_profile]
 id = "repo.pr-readiness.v1"
-reviewed_sources_digest = "sha256:89278234d1f78673a559396491ded8c64bbe17c3b9b9b2c807e21935727f2fc7"
+reviewed_sources_digest = "sha256:7f2aa32f9b1f1ab22705943b0faedd38aba0ba8a834229c48158f424a0b6db74"
 
 [custody]
 isolation = "container"
@@ -78,3 +78,11 @@ provider = "decapod"
 
 [context]
 declared_sources = []
+
+[state]
+backend = "sidecar"
+suffix = ".decapod"
+remote_url = "https://github.com/alexhraber/alexhraber.decapod.git"
+remote_provisioning = "manual"
+private_only = true
+sync_interval_secs = 30
