@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "bead200de4c4ad602371d18f8d656f0d331562b3",
+    "accepted_commit": "71cecb74697915bfeb49a4ffe393026490254a96",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -22,30 +22,33 @@
     }
   },
   "change": {
-    "id": "change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
-    "base_commit": "bead200de4c4ad602371d18f8d656f0d331562b3",
+    "id": "change_01MAT61JTK7W1XNEC8W79CKHEK",
+    "base_commit": "71cecb74697915bfeb49a4ffe393026490254a96",
     "target_base": "origin/master"
   },
   "claims": {
-    "claim-profile-400-stars": {
-      "statement": "README.md profile:metrics accurately reports 400+ ★ backed by live GitHub API sum of 448 public non-fork stars across DecapodLabs and alexhraber",
-      "falsifier": "scripts/check_profile.py, live GitHub star sum < 400, or decapod validate fails",
+    "claim-sidecar-etl-cutover": {
+      "statement": "Migrated alexhraber legacy SQLite decapod.db (1,761,280 bytes, 36 tables, 2,422 source rows) to private Memoria Git sidecar alexhraber/alexhraber.decapod with verified parity and zero decapod.db recreation",
+      "falsifier": "decapod state verify reports verified_ok=false or any row/SHA-256 mismatch, decapod.db reappears, alexhraber/alexhraber.decapod is not private, or decapod validate fails",
       "status": "supported",
       "proof_refs": [
-        "github-api-star-audit",
-        "profile-static"
+        "decapod state verify --dir /Users/arx/src/alexhraber --format json",
+        "gh repo view alexhraber/alexhraber.decapod --json isPrivate"
       ]
     }
   },
   "checkpoints": [
     {
-      "id": "chk-profile-400-stars",
-      "summary": "Update verified GitHub star metric to 400+ ★ (448 live public non-fork stars)",
-      "input_digest": "sha256:9cc04f0d655cfd44060742f2e0c85a55c5655bba952046b1accaa0510965ffbb"
+      "id": "cp-sidecar-cutover",
+      "summary": "Cut over alexhraber Decapod state config and living specs to private Memoria Git sidecar alexhraber/alexhraber.decapod (v0.204.0, Closes #10)",
+      "input_digest": "sha256:cc7163481134258c75eea3e0c0cff2ee9c21c9fef5be8309d15de71efeac08fb",
+      "proof_refs": [
+        "decapod state verify: verified_ok=true (36 tables, 0 mismatches)"
+      ]
     }
   ],
   "intents": {
-    "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5": {
+    "intent:change_01MAT61JTK7W1XNEC8W79CKHEK": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -55,14 +58,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
+      "id": "intent:change_01MAT61JTK7W1XNEC8W79CKHEK",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Update verified GitHub star metric to 400+ across Decapod, Flowhawk, Memoria and open-source repos",
-      "refined_intent": "Update verified GitHub star metric to 400+ across Decapod, Flowhawk, Memoria and open-source repos",
+      "raw_intent": "Wave 2C lift-and-shift ETL cutover to Memoria sidecar (alexhraber.decapod, Closes #10)",
+      "refined_intent": "Wave 2C lift-and-shift ETL cutover to Memoria sidecar (alexhraber.decapod, Closes #10)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -75,7 +78,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Update verified GitHub star metric to 400+ across Decapod, Flowhawk, Memoria and open-source repos",
+      "intent": "Wave 2C lift-and-shift ETL cutover to Memoria sidecar (alexhraber.decapod, Closes #10)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -85,80 +88,80 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Updated verified combined star count description to 400+ ★ (448 live public non-fork stars)",
+          "reason": "Documented 4-plane Memoria Git sidecar store boundaries and ADR-004 v0.204.0 lift-and-shift ETL receipt",
           "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
-          "reviewed_diff_fingerprint": "6ca03620308ec4aa5d228482b1ff8bd7812506fc2c0576c1a63b9234046b647b",
-          "spec_material_hash": "7a36931d86c6c885ee83969e0e32c4055ad69c0ff773954d634408994d61db8a"
+          "reviewed_diff_fingerprint": "b24d32f3ff191f76cd842ae0a53dc173dc76b43d5a65e781b206592bdb6405ec",
+          "spec_material_hash": "d6ea128d6434be32cf2f434670b28e252ec7e3e1c58ea9be9d8a58b3f3de48be"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "All 12 profile:* HTML markers preserved identically",
+          "reason": "README-to-GitHub-Pages HTML comment marker contract and sync workflow interfaces are unchanged by internal Decapod state backend migration",
           "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
-          "reviewed_diff_fingerprint": "6ca03620308ec4aa5d228482b1ff8bd7812506fc2c0576c1a63b9234046b647b",
+          "reviewed_diff_fingerprint": "b24d32f3ff191f76cd842ae0a53dc173dc76b43d5a65e781b206592bdb6405ec",
           "spec_material_hash": "c588ca4feeed29567f126d52e64afa88e1b794324083a3b566ab15beb83eceb7"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Automated sync-profile-readme.yml workflow preserved untouched",
+          "reason": "Replaced template placeholders with grounded alexhraber operational posture and v0.204.0 sidecar ETL cutover receipt, rollback backup, and privacy guarantees",
           "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
-          "reviewed_diff_fingerprint": "6ca03620308ec4aa5d228482b1ff8bd7812506fc2c0576c1a63b9234046b647b",
-          "spec_material_hash": "1c6e2a2585e800487d904f8b18bbed1fd606fd050981cd703e847431f49bdab7"
+          "reviewed_diff_fingerprint": "b24d32f3ff191f76cd842ae0a53dc173dc76b43d5a65e781b206592bdb6405ec",
+          "spec_material_hash": "d9f7161ff81379dea821566055e41e35758fa1b00fd2c876ec4c849a917e3f43"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "No new URLs or private slugs introduced",
+          "reason": "Public profile security boundaries unchanged; sidecar private_only=true policy and isPrivate=true remote verification documented in OPERATIONS.md and config.toml",
           "reviewed_code_fingerprint": "e5cb664354050602f1c0bdab9a7a969b8047b05bcf84f9a41b012b440962f5ce",
-          "reviewed_diff_fingerprint": "6ca03620308ec4aa5d228482b1ff8bd7812506fc2c0576c1a63b9234046b647b",
+          "reviewed_diff_fingerprint": "b24d32f3ff191f76cd842ae0a53dc173dc76b43d5a65e781b206592bdb6405ec",
           "spec_material_hash": "b9d04e9e901988450f24fd9cc14f3ecc866e08f6d47bad1c980d50e1a4377a90"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Update verified GitHub star metric to 400+ across Decapod, Flowhawk, Memoria and open-source repos",
+      "title": "Wave 2C lift-and-shift ETL cutover to Memoria sidecar (alexhraber.decapod, Closes #10)",
       "todo_ids": [
-        "code_01majs3s0wfwbnh8"
+        "code_01mat605xeb5zts4"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798074271Z"
+      "updated_at": "1798322863Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:59b22cef91ece7642c1fb0a6c5fa8298e8590eb70c46bf2924386ec2cd5f1cd8",
+      "artifact_hash": "sha256:1ead9b345f13695bcf4039f249fbbfd6cbd8fcd34afcc4b64ab5a6723ed93c1c",
       "checks": [
         {
-          "name": "github-api-star-audit",
+          "name": "private-sidecar-remote",
           "status": "passed"
         },
         {
-          "name": "profile-static",
+          "name": "state-verify",
           "status": "passed"
         }
       ],
-      "current_phase": "intent",
+      "current_phase": "verify",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
+            "intent_id": "intent:change_01MAT61JTK7W1XNEC8W79CKHEK",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
+            "intent_id": "intent:change_01MAT61JTK7W1XNEC8W79CKHEK",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAJS5Z6TVC4V4EYTDQBVDHKY",
+            "detail": "trajectory:branch_01MAT61K1QFC0Z44NBS4PGJ0XP",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
+            "intent_id": "intent:change_01MAT61JTK7W1XNEC8W79CKHEK",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -167,21 +170,38 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAJS5Z6TVC4V4EYTDQBVDHKY": {
+          "branch_01MAT61K1QFC0Z44NBS4PGJ0XP": {
             "evidence_only": true,
-            "id": "branch_01MAJS5Z6TVC4V4EYTDQBVDHKY",
-            "intent_id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
+            "id": "branch_01MAT61K1QFC0Z44NBS4PGJ0XP",
+            "intent_id": "intent:change_01MAT61JTK7W1XNEC8W79CKHEK",
             "steps": [
               {
-                "action": "trajectory.record",
+                "action": "verify",
+                "command": "decapod state migrate --dir /Users/arx/src/alexhraber --format json",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "README.md",
-                  "Live GitHub API audit on Dec 23, 2026 confirmed 448 total public non-fork stars (Decapod 249, Flowhawk 84, Memoria 72, Tensors to Consciousness 16, plus 27 across remaining public repos); updated profile:metrics to 400+ ★"
+                  ".decapod/config.toml",
+                  ".decapod/OVERRIDE.md",
+                  ".github/workflows/decapod-validate.yml",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/README.md",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/README.md",
+                  ".decapod/managed/.manifest.json",
+                  ".decapod/managed/Dockerfile.decapod",
+                  "AGENTS.md",
+                  "CLAUDE.md",
+                  "CODEX.md",
+                  "GEMINI.md",
+                  "decapod state verify: verified_ok=true, tables_checked=36, row_count_mismatches=[], sha256_mismatches=[], backup_sha256_intact=true",
+                  "gh repo view alexhraber/alexhraber.decapod: isPrivate=true, 38 refs/decapod/* pushed"
                 ],
                 "proof_refs": [
-                  "profile-static",
-                  "github-api-star-audit"
+                  "state-verify",
+                  "private-sidecar-remote"
                 ],
                 "scope": [
                   "root"
@@ -193,26 +213,48 @@
           }
         }
       },
-      "declared_commands": [],
+      "declared_commands": [
+        "decapod rpc --op specs.refresh",
+        "decapod state migrate --dir /Users/arx/src/alexhraber --format json",
+        "decapod state verify --dir /Users/arx/src/alexhraber --format json",
+        "decapod validate --format json"
+      ],
       "destination": "pull request",
       "evidence": [
-        "Live GitHub API audit on Dec 23, 2026 confirmed 448 total public non-fork stars (Decapod 249, Flowhawk 84, Memoria 72, Tensors to Consciousness 16, plus 27 across remaining public repos); updated profile:metrics to 400+ ★"
+        "decapod state verify: verified_ok=true, tables_checked=36, row_count_mismatches=[], sha256_mismatches=[], backup_sha256_intact=true",
+        "gh repo view alexhraber/alexhraber.decapod: isPrivate=true, 38 refs/decapod/* pushed"
       ],
       "inspected_files": [
-        "README.md"
+        ".decapod/OVERRIDE.md",
+        ".decapod/config.toml",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/README.md",
+        ".github/workflows/decapod-validate.yml"
       ],
-      "intent_id": "intent:change_01MAJS5Z1RZC3DZAXNFQCJ75Q5",
-      "modified_files": [],
+      "intent_id": "intent:change_01MAT61JTK7W1XNEC8W79CKHEK",
+      "modified_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/.manifest.json",
+        ".decapod/managed/Dockerfile.decapod",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/README.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "CODEX.md",
+        "GEMINI.md"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAJS5Z6TVC4V4EYTDQBVDHKY",
+      "run_id": "branch_01MAT61K1QFC0Z44NBS4PGJ0XP",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01majs3s0wfwbnh8",
+      "task_id": "code_01mat605xeb5zts4",
       "tool_calls": [],
       "unresolved_assumptions": []
     }
